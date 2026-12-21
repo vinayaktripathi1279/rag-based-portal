@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: enterprise-rag-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: DATABASE_URL
+        sync: false # Set to your managed PostgreSQL (with pgvector) connection URL (Supabase / Neon / Render PG)
+      - key: SECRET_KEY
+        generateValue: true
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: CORS_ORIGINS
+        sync: false # Set to your deployed Vercel URL, e.g. https://your-app.vercel.app
+      - key: HYBRID_SEARCH_ENABLED
+        value: "true"
+      - key: RERANK_ENABLED
+        value: "true"
+      - key: PRELOAD_EMBEDDING_MODEL
+        value: "true"

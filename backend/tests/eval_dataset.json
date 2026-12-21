@@ -1,0 +1,17 @@
+[
+  {
+    "question": "How many paid vacation days do full-time employees get annually?",
+    "expected_document": "hr_handbook.txt",
+    "expected_keyword": "24"
+  },
+  {
+    "question": "What is the incident response SLA for critical severity security alerts?",
+    "expected_document": "security_sop.txt",
+    "expected_keyword": "15 minutes"
+  },
+  {
+    "question": "Which reimbursement limit applies to home office equipment?",
+    "expected_document": "remote_work.txt",
+    "expected_keyword": "$1,200"
+  }
+]
