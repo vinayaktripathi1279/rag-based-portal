@@ -50,13 +50,28 @@ class EmbeddingService:
                 from tokenizers import Tokenizer
 
                 repo_id = self._repo_id()
-                model_path = hf_hub_download(repo_id=repo_id, filename="onnx/model.onnx")
-                tok_path = hf_hub_download(repo_id=repo_id, filename="tokenizer.json")
+                try:
+                    model_path = hf_hub_download(
+                        repo_id=repo_id,
+                        filename="onnx/model.onnx",
+                        local_files_only=True,
+                    )
+                    tok_path = hf_hub_download(
+                        repo_id=repo_id,
+                        filename="tokenizer.json",
+                        local_files_only=True,
+                    )
+                except Exception:
+                    model_path = hf_hub_download(
+                        repo_id=repo_id, filename="onnx/model.onnx"
+                    )
+                    tok_path = hf_hub_download(
+                        repo_id=repo_id, filename="tokenizer.json"
+                    )
 
                 sess_opts = ort.SessionOptions()
                 sess_opts.intra_op_num_threads = 1
                 sess_opts.inter_op_num_threads = 1
-                sess_opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_BASIC
 
                 tokenizer = Tokenizer.from_file(tok_path)
                 tokenizer.enable_truncation(max_length=256)
@@ -75,9 +90,10 @@ class EmbeddingService:
                 )
                 return
             except Exception as exc:
-                logger.warning(
-                    "ONNX embedding backend unavailable (%s); falling back to SentenceTransformers",
+                logger.exception(
+                    "ONNX embedding backend unavailable (%s: %s); falling back to SentenceTransformers",
                     type(exc).__name__,
+                    exc,
                 )
 
             from sentence_transformers import SentenceTransformer
